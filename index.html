@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luiz Guilherme Almeida · Nutrição em São Paulo</title>
+  <meta name="description" content="Luiz Guilherme Almeida, estudante do último ano de Nutrição na UNIP. Conteúdo educativo sobre alimentação de verdade, emagrecimento e ganho de massa — com base científica e sem promessas milagrosas." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233E6B4F'/%3E%3Cpath d='M16 5c5 4 5 18 0 22-5-4-5-18 0-22z' fill='%23fff'/%3E%3Cpath d='M16 7v18' stroke='%233E6B4F' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      --bg: #FBFBF9;
+      --surface: #FFFFFF;
+      --text: #17191B;
+      --text-secondary: #6E7276;
+      --border: #E8E8E2;
+      --green: #3E6B4F;
+      --green-dark: #2F543D;
+      --green-soft: #EEF3EE;
+      --amber: #B7791F;
+      --amber-soft: #FBF3E4;
+
+      --radius-card: 18px;
+      --radius-pill: 999px;
+
+      --max-width: 1280px;
+      --section-pad: 104px;
+
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+      --shadow-sm: 0 1px 2px rgba(23,25,27,.04);
+      --shadow-md: 0 12px 32px -18px rgba(23,25,27,.22);
+      --shadow-lg: 0 30px 60px -30px rgba(23,25,27,.30);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    ::selection { background: var(--green); color: #fff; }
+
+    /* ============================================================
+       LAYOUT HELPERS
+    ============================================================ */
+    .wrap { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+
+    .section { padding: var(--section-pad) 0; }
+    .section--surface { background: var(--surface); }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-optical-sizing: auto;
+      line-height: 1.08;
+      letter-spacing: -.01em;
+      font-size: clamp(1.9rem, 1.2rem + 3vw, 3.15rem);
+      color: var(--text);
+      max-width: 20ch;
+    }
+
+    .section-lead {
+      color: var(--text-secondary);
+      font-size: clamp(1rem, .95rem + .3vw, 1.15rem);
+      max-width: 56ch;
+      margin-top: 22px;
+    }
+
+    .section-head { margin-bottom: 56px; }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .005em;
+      transition: transform .25s ease, background .25s ease, box-shadow .25s ease, border-color .25s ease, color .25s ease;
+      white-space: nowrap;
+    }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+
+    .btn--primary {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 10px 24px -12px rgba(62,107,79,.65);
+    }
+    .btn--primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(62,107,79,.7); }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn--ghost:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
+
+    .btn--sm { padding: 11px 20px; font-size: 14px; }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251,251,249,.72);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s ease, background .3s ease;
+    }
+    .header.scrolled { border-bottom-color: var(--border); }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 19px;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+    }
+    .brand .dot { color: var(--green); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .nav-links a {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: relative;
+      transition: color .2s ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 0; height: 1.5px;
+      background: var(--green);
+      transition: width .28s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta { display: flex; align-items: center; gap: 16px; }
+
+    .hamburger {
+      display: none;
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 18px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 24px 24px;
+      background: rgba(251,251,249,.98);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 14px 4px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu a:last-of-type { border-bottom: none; }
+    .mobile-menu .btn { margin-top: 16px; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      padding: clamp(64px, 8vw, 120px) 0 clamp(72px, 8vw, 120px);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -20%; right: -10%;
+      width: 560px; height: 560px;
+      background: radial-gradient(circle at center, rgba(62,107,79,.10), transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero .wrap { position: relative; z-index: 1; }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-optical-sizing: auto;
+      font-size: clamp(2.5rem, 1.4rem + 4.6vw, 4.6rem);
+      line-height: 1.03;
+      letter-spacing: -.02em;
+      max-width: 15ch;
+      margin-bottom: 28px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green);
+    }
+
+    .hero p.intro {
+      color: var(--text-secondary);
+      font-size: clamp(1.05rem, 1rem + .5vw, 1.28rem);
+      max-width: 54ch;
+      margin-bottom: 40px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    /* ============================================================
+       STATS BAND
+    ============================================================ */
+    .stats {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat {
+      padding: 46px 28px;
+      text-align: center;
+      border-left: 1px solid var(--border);
+    }
+    .stat:first-child { border-left: none; }
+    .stat .num {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(2rem, 1.4rem + 2vw, 2.9rem);
+      line-height: 1;
+      color: var(--green);
+      letter-spacing: -.01em;
+    }
+    .stat .label {
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      letter-spacing: .01em;
+    }
+
+    /* ============================================================
+       SOBRE MIM
+    ============================================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(40px, 5vw, 80px);
+      align-items: start;
+    }
+
+    .photo-wrap { position: sticky; top: 104px; }
+    .photo {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-card);
+      background:
+        radial-gradient(120% 120% at 20% 15%, #5a8a6c 0%, var(--green) 42%, var(--green-dark) 100%);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .photo::after {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(80% 60% at 70% 100%, rgba(255,255,255,.12), transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 2px, transparent 2px 8px);
+      pointer-events: none;
+    }
+    .photo .initials {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(4rem, 8vw, 6rem);
+      line-height: 1;
+      letter-spacing: .02em;
+      position: relative;
+      z-index: 1;
+    }
+    .photo .cap {
+      margin-top: 18px;
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      opacity: .82;
+      position: relative;
+      z-index: 1;
+    }
+    .photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      z-index: 2;
+    }
+
+    .about-body h2 { margin-bottom: 30px; }
+    .about-body p {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      font-size: 1.06rem;
+      max-width: 62ch;
+    }
+    .about-body p strong { color: var(--text); font-weight: 600; }
+
+    .pullquote {
+      margin: 34px 0;
+      padding: 8px 0 8px 26px;
+      border-left: 3px solid var(--green);
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.3rem, 1.1rem + 1vw, 1.72rem);
+      line-height: 1.32;
+      color: var(--text);
+      letter-spacing: -.01em;
+    }
+
+    /* ============================================================
+       ATENDIMENTO (3 cards)
+    ============================================================ */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .icard {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 34px 30px;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .icard:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #dcdcd3; }
+    .icard .ic {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: var(--green-soft);
+      color: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+    }
+    .icard .ic svg { width: 26px; height: 26px; }
+    .icard h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      letter-spacing: -.01em;
+    }
+    .icard p { color: var(--text-secondary); font-size: .98rem; }
+
+    .note-line {
+      margin-top: 40px;
+      padding: 18px 24px;
+      background: var(--green-soft);
+      border-radius: 14px;
+      font-size: .95rem;
+      color: var(--green-dark);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .note-line svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
+
+    /* ============================================================
+       DICAS (grid 3x2 numbered)
+    ============================================================ */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .tip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 32px 28px 30px;
+      position: relative;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .tip:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #dcdcd3; }
+    .tip .n {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: var(--green);
+      letter-spacing: .04em;
+      display: inline-block;
+      margin-bottom: 18px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--green-soft);
+    }
+    .tip h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.28rem;
+      margin-bottom: 10px;
+      letter-spacing: -.01em;
+    }
+    .tip p { color: var(--text-secondary); font-size: .96rem; }
+
+    /* ============================================================
+       DUAS COLUNAS (Emagrecimento / Ganho de massa)
+    ============================================================ */
+    .duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .panel {
+      border-radius: var(--radius-card);
+      padding: 38px 34px;
+    }
+    .panel h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.35rem;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: -.01em;
+    }
+    .panel--good {
+      background: var(--green);
+      color: #fff;
+    }
+    .panel--good h3 { color: #fff; }
+    .panel--warn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .panel ul li {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      padding: 12px 0;
+      font-size: 1rem;
+      border-top: 1px solid rgba(255,255,255,.14);
+    }
+    .panel--good ul li:first-child { border-top: none; }
+    .panel--good ul li { color: rgba(255,255,255,.92); }
+
+    .panel--warn ul li {
+      border-top: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+    .panel--warn ul li:first-child { border-top: none; }
+
+    .marker {
+      flex: none;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      margin-top: 1px;
+    }
+    .marker--check { background: rgba(255,255,255,.18); color: #fff; }
+    .marker--warn { background: var(--amber-soft); color: var(--amber); }
+
+    .personal-note {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      padding: 26px 30px;
+      background: var(--green-soft);
+      border-radius: var(--radius-card);
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.05rem, 1rem + .5vw, 1.3rem);
+      line-height: 1.45;
+      color: var(--green-dark);
+      text-align: center;
+    }
+    .personal-note span { font-family: var(--sans); font-style: normal; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; display: block; margin-bottom: 12px; color: var(--green); }
+
+    /* ============================================================
+       MITOS & VERDADES (accordion)
+    ============================================================ */
+    .accordion { max-width: 820px; margin: 0 auto; }
+    .acc-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: box-shadow .3s ease, border-color .3s ease;
+    }
+    .acc-item.active { box-shadow: var(--shadow-md); border-color: #dcdcd3; }
+    .acc-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 24px 26px;
+      text-align: left;
+    }
+    .acc-trigger .q {
+      flex: 1;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(1.05rem, 1rem + .4vw, 1.25rem);
+      letter-spacing: -.01em;
+      line-height: 1.3;
+    }
+    .tag {
+      flex: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+    .tag--mito { background: #FCEAEA; color: #B4302E; }
+    .tag--depende { background: var(--amber-soft); color: var(--amber); }
+
+    .acc-icon {
+      flex: none;
+      width: 26px; height: 26px;
+      position: relative;
+      color: var(--text-secondary);
+    }
+    .acc-icon::before, .acc-icon::after {
+      content: "";
+      position: absolute;
+      top: 50%; left: 50%;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform .35s ease;
+    }
+    .acc-icon::before { width: 14px; height: 2px; transform: translate(-50%, -50%); }
+    .acc-icon::after { width: 2px; height: 14px; transform: translate(-50%, -50%); }
+    .acc-item.active .acc-icon { color: var(--green); }
+    .acc-item.active .acc-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+    .acc-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease;
+    }
+    .acc-panel-inner {
+      padding: 0 26px 26px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* ============================================================
+       CONTATO
+    ============================================================ */
+    .contact-box {
+      background: var(--text);
+      color: #fff;
+      border-radius: 28px;
+      padding: clamp(48px, 6vw, 76px) clamp(28px, 5vw, 68px);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-box::before {
+      content: "";
+      position: absolute;
+      bottom: -30%; left: -5%;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle at center, rgba(62,107,79,.42), transparent 66%);
+      pointer-events: none;
+    }
+    .contact-box .inner { position: relative; z-index: 1; }
+    .contact-box .eyebrow { color: #8fc0a0; }
+    .contact-box h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.1rem, 1.4rem + 3vw, 3.3rem);
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+    }
+    .contact-box .who {
+      color: rgba(255,255,255,.72);
+      font-size: 1.05rem;
+      margin-bottom: 44px;
+    }
+    .contact-box .who strong { color: #fff; font-weight: 600; }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .ccard {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 24px;
+      border-radius: var(--radius-card);
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      transition: transform .3s ease, background .3s ease, border-color .3s ease;
+    }
+    .ccard:hover { transform: translateY(-4px); background: rgba(255,255,255,.09); border-color: rgba(143,192,160,.5); }
+    .ccard .cic {
+      flex: none;
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: rgba(143,192,160,.16);
+      color: #8fc0a0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ccard .cic svg { width: 22px; height: 22px; }
+    .ccard .ct { font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 3px; }
+    .ccard .cv { font-size: 1rem; font-weight: 600; color: #fff; word-break: break-word; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer { padding: 64px 0 56px; }
+    .legal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 30px 32px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 40px;
+    }
+    .legal .li {
+      flex: none;
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .legal .li svg { width: 22px; height: 22px; }
+    .legal p { font-size: .92rem; color: var(--text-secondary); line-height: 1.6; }
+    .legal strong { color: var(--text); font-weight: 600; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .footer-bottom .brand { font-size: 16px; }
+
+    /* ============================================================
+       SCROLL REVEAL ANIMATION
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 900px) {
+      :root { --section-pad: 76px; }
+
+      .nav-links { display: none; }
+      .nav-cta .btn { display: none; }
+      .hamburger { display: flex; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .photo-wrap { position: static; }
+      .photo { max-width: 420px; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .stat:nth-child(3) { border-left: none; }
+      .stat { padding: 36px 20px; }
+
+      .cards-3 { grid-template-columns: 1fr; }
+      .tips-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-cards { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      :root { --section-pad: 60px; }
+
+      .hero { padding: 44px 0 56px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+
+      .tips-grid { grid-template-columns: 1fr; }
+      .duo { grid-template-columns: 1fr; }
+      .panel { padding: 30px 24px; }
+
+      .section-head { margin-bottom: 40px; }
+      .legal { flex-direction: column; }
+      .acc-trigger { flex-wrap: wrap; gap: 12px; padding: 20px; }
+      .acc-trigger .q { flex-basis: 100%; order: 2; }
+      .tag { order: 1; }
+      .acc-icon { order: 1; margin-left: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="header" id="header">
+    <div class="wrap">
+      <nav class="nav">
+        <a href="#topo" class="brand">Luiz Guilherme <span class="dot">·</span> Nutrição</a>
+
+        <ul class="nav-links">
+          <li><a href="#sobre">Sobre mim</a></li>
+          <li><a href="#dicas">Dicas</a></li>
+          <li><a href="#emagrecimento">Emagrecimento</a></li>
+          <li><a href="#massa">Ganho de massa</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <a class="btn btn--primary btn--sm" target="_blank" rel="noopener"
+             href="https://wa.me/5511950692672?text=Ol%C3%A1%2C%20Luiz!%20Cheguei%20pela%20sua%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20nutri%C3%A7%C3%A3o.">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l5-1.5A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#sobre">Sobre mim</a>
+      <a href="#dicas">Dicas</a>
+      <a href="#emagrecimento">Emagrecimento</a>
+      <a href="#massa">Ganho de massa</a>
+      <a href="#contato">Contato</a>
+      <a class="btn btn--primary" target="_blank" rel="noopener"
+         href="https://wa.me/5511950692672?text=Ol%C3%A1%2C%20Luiz!%20Cheguei%20pela%20sua%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20nutri%C3%A7%C3%A3o.">Falar no WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="topo">
+
+    <!-- ============================ HERO ============================ -->
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow reveal">Nutrição · São Paulo</span>
+        <h1 class="reveal">Alimentação <em>de verdade</em>, com um plano que cabe na sua vida.</h1>
+        <p class="intro reveal">
+          Sou o Luiz. Antes de estudar nutrição, eu vivi na pele o excesso de peso — e emagreci de
+          forma natural e progressiva, sem fórmula mágica. Foi essa virada que me trouxe até aqui.
+          Neste espaço, divido o que venho aprendendo ao longo da graduação, de um jeito honesto,
+          sem terrorismo e sem promessas impossíveis.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn--primary" target="_blank" rel="noopener"
+             href="https://wa.me/5511950692672?text=Ol%C3%A1%2C%20Luiz!%20Cheguei%20pela%20sua%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20nutri%C3%A7%C3%A3o.">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l5-1.5A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm5.5-6.8c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
+            Falar comigo no WhatsApp
+          </a>
+          <a class="btn btn--ghost" href="#sobre">Conhecer minha história</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ STATS ============================ -->
+    <section class="stats">
+      <div class="wrap">
+        <div class="stats-grid">
+          <div class="stat reveal"><div class="num">21</div><div class="label">anos de idade</div></div>
+          <div class="stat reveal"><div class="num">3 anos</div><div class="label">imerso na nutrição</div></div>
+          <div class="stat reveal"><div class="num">UNIP</div><div class="label">último ano de graduação</div></div>
+          <div class="stat reveal"><div class="num">2027</div><div class="label">formatura prevista</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ SOBRE MIM ============================ -->
+    <section class="section" id="sobre">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="photo-wrap reveal">
+            <div class="photo">
+              <img src="luiz.jpg" alt="Luiz Guilherme Almeida, estudante de Nutrição, de jaleco branco" />
+            </div>
+          </div>
+
+          <div class="about-body reveal">
+            <span class="eyebrow">Sobre mim</span>
+            <h2 class="section-title">Antes de estudar nutrição, eu precisei vivê-la.</h2>
+
+            <p>
+              Por muito tempo eu convivi com o excesso de peso. Não foi uma fase curta — foi parte de
+              como eu enxergava meu corpo e minha relação com a comida. Tentei atalhos, dietas radicais
+              e aquelas promessas de resultado rápido que todo mundo já viu por aí. Nenhuma durava.
+            </p>
+            <p>
+              A virada veio quando parei de brigar comigo e comecei a mudar aos poucos. <strong>Emagreci de
+              forma natural e progressiva</strong>, ajustando o que eu comia, dormia e me movimentava —
+              sem cortar tudo de uma vez, sem sofrer. Levou tempo, e foi justamente por isso que funcionou.
+            </p>
+
+            <blockquote class="pullquote">
+              "Quando entendi que emagrecer era um processo, e não um evento, tudo mudou."
+            </blockquote>
+
+            <p>
+              Essa experiência acendeu uma paixão. Quis entender o <em>porquê</em> por trás de cada mudança:
+              o que a ciência diz, o que é mito e o que realmente sustenta um resultado. Hoje estou no
+              <strong>último ano de Nutrição na Universidade Paulista (UNIP)</strong>, com formatura prevista
+              para 2027 e três anos imerso na área.
+            </p>
+            <p>
+              Meu foco de estudo é a <strong>nutrição clínica com ênfase em emagrecimento</strong>, para
+              homens e mulheres — gente comum querendo mudar de vida de um jeito que dê pra manter. Minha
+              paixão é ajudar as pessoas a saírem do ciclo de dietas frustrantes e encontrarem um caminho
+              possível, do mesmo jeito que eu encontrei.
+            </p>
+            <p>
+              Quando me formar e obter o registro, pretendo empreender atendendo em <strong>São Paulo, de
+              forma presencial, online ou híbrida</strong>. Enquanto esse dia não chega, uso esta página
+              para dividir conteúdo educativo de qualidade e construir, desde já, uma relação de confiança.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ATENDIMENTO ============================ -->
+    <section class="section section--surface">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Planos para o futuro</span>
+          <h2 class="section-title">Como pretendo atender</h2>
+          <p class="section-lead">
+            Uma prévia do que quero oferecer depois de formado e registrado no CRN. Três formatos pensados
+            para caber em rotinas diferentes.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <div class="icard reveal">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            <h3>Presencial</h3>
+            <p>Consultório em São Paulo, com atendimento olho no olho — ideal para quem prefere o contato pessoal e o acompanhamento de perto.</p>
+          </div>
+
+          <div class="icard reveal">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>
+            </div>
+            <h3>Online</h3>
+            <p>Atendimento por vídeo para todo o Brasil. A mesma atenção, sem depender de distância ou trânsito — de onde você estiver.</p>
+          </div>
+
+          <div class="icard reveal">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a4 4 0 0 1 0 8H7a4 4 0 0 1 0-8"/><path d="M7 21a4 4 0 0 1 0-8h10a4 4 0 0 1 0 8"/></svg>
+            </div>
+            <h3>Híbrido</h3>
+            <p>O melhor dos dois mundos: encontros presenciais quando fizer sentido e sessões online no resto — flexibilidade total de agenda.</p>
+          </div>
+        </div>
+
+        <div class="note-line reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <span>Importante: esta é uma visão de futuro. O atendimento só começará após a formatura e a obtenção do registro no CRN. Por enquanto, o foco aqui é 100% educativo.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ DICAS ============================ -->
+    <section class="section" id="dicas">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Fundamentos</span>
+          <h2 class="section-title">6 fundamentos que valem para (quase) todo mundo</h2>
+          <p class="section-lead">
+            Não são regras rígidas nem prescrição — são princípios simples que fazem diferença no dia a dia,
+            independente do seu objetivo.
+          </p>
+        </div>
+
+        <div class="tips-grid">
+          <div class="tip reveal">
+            <span class="n">01</span>
+            <h3>Comida de verdade</h3>
+            <p>Priorize o que você reconhece: arroz, feijão, ovos, frutas, legumes, carnes. Quanto menos rótulo, melhor. Não é proibir — é ter uma boa base no prato.</p>
+          </div>
+          <div class="tip reveal">
+            <span class="n">02</span>
+            <h3>Proteína em todas as refeições</h3>
+            <p>Ela sacia, preserva massa muscular e ajuda a controlar a fome ao longo do dia. Um ovo, um pedaço de frango, um iogurte natural — cada refeição merece a sua.</p>
+          </div>
+          <div class="tip reveal">
+            <span class="n">03</span>
+            <h3>Hidratação</h3>
+            <p>Muita "fome" é, na verdade, sede disfarçada. Água ao longo do dia melhora energia, digestão e até a decisão do que comer na próxima refeição.</p>
+          </div>
+          <div class="tip reveal">
+            <span class="n">04</span>
+            <h3>Sono</h3>
+            <p>Dormir mal bagunça os hormônios da fome e da saciedade. Nenhuma dieta compensa semanas de noites curtas. Sono é parte do plano, não um detalhe.</p>
+          </div>
+          <div class="tip reveal">
+            <span class="n">05</span>
+            <h3>Planejar antes da fome</h3>
+            <p>Decisão tomada com fome quase nunca é a melhor. Ter algo pronto na geladeira vale mais do que qualquer força de vontade às 21h de um dia cansativo.</p>
+          </div>
+          <div class="tip reveal">
+            <span class="n">06</span>
+            <h3>Consistência &gt; perfeição</h3>
+            <p>Você não precisa acertar 100%. Precisa acertar na maior parte do tempo, por bastante tempo. É a média que muda o corpo — não o dia perfeito e isolado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ EMAGRECIMENTO ============================ -->
+    <section class="section section--surface" id="emagrecimento">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Emagrecimento</span>
+          <h2 class="section-title">Emagrecer é processo, não evento</h2>
+          <p class="section-lead">
+            Não existe interruptor mágico. Existe direção certa, repetida com paciência. Veja o que a
+            ciência costuma apoiar — e os sinais de que algo está errado.
+          </p>
+        </div>
+
+        <div class="duo">
+          <div class="panel panel--good reveal">
+            <h3>✓ O que costuma funcionar</h3>
+            <ul>
+              <li><span class="marker marker--check">✓</span> Déficit calórico moderado e sustentável, sem passar fome o tempo todo.</li>
+              <li><span class="marker marker--check">✓</span> Proteína e fibras em quantidade adequada para saciar e preservar músculo.</li>
+              <li><span class="marker marker--check">✓</span> Mudanças graduais, uma de cada vez — nada de virar tudo de cabeça para baixo.</li>
+              <li><span class="marker marker--check">✓</span> Movimento diário, e não só treino pesado: caminhar e se mexer contam.</li>
+              <li><span class="marker marker--check">✓</span> Olhar comportamental: gatilhos, rotina e ambiente ao seu redor.</li>
+            </ul>
+          </div>
+
+          <div class="panel panel--warn reveal">
+            <h3>✕ Sinais de alerta</h3>
+            <ul>
+              <li><span class="marker marker--warn">!</span> Dietas muito restritivas, do tipo "corte esse grupo de alimentos totalmente".</li>
+              <li><span class="marker marker--warn">!</span> Promessas de resultado rápido ("perca X kg em uma semana").</li>
+              <li><span class="marker marker--warn">!</span> "Detox", chás milagrosos e fórmulas que prometem resolver tudo.</li>
+              <li><span class="marker marker--warn">!</span> Terrorismo nutricional — demonizar alimentos e criar medo.</li>
+              <li><span class="marker marker--warn">!</span> Ignorar sono e estresse como se não afetassem o resultado.</li>
+            </ul>
+          </div>
+
+          <div class="personal-note reveal">
+            <span>Da minha experiência</span>
+            "o que me fez emagrecer não foi um plano perfeito — foi um plano possível, repetido por tempo suficiente."
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ GANHO DE MASSA ============================ -->
+    <section class="section" id="massa">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Ganho de massa</span>
+          <h2 class="section-title">Músculo se constrói na cozinha também</h2>
+          <p class="section-lead">
+            Treino é o estímulo, mas comida e descanso é que constroem. Ganhar massa com qualidade é o
+            mesmo jogo do emagrecimento — só muda a direção do ajuste.
+          </p>
+        </div>
+
+        <div class="duo">
+          <div class="panel panel--good reveal">
+            <h3>✓ Pilares que sustentam</h3>
+            <ul>
+              <li><span class="marker marker--check">✓</span> Leve superávit calórico: comer um pouco mais do que você gasta.</li>
+              <li><span class="marker marker--check">✓</span> Proteína em quantidade adequada e bem distribuída — um pouco em cada refeição do dia.</li>
+              <li><span class="marker marker--check">✓</span> Carboidrato como aliado do treino e da recuperação — não é vilão.</li>
+              <li><span class="marker marker--check">✓</span> Treino de força progressivo: aumentar carga e volume com o tempo.</li>
+              <li><span class="marker marker--check">✓</span> Sono de qualidade, porque é dormindo que o músculo se reconstrói.</li>
+            </ul>
+          </div>
+
+          <div class="panel panel--warn reveal">
+            <h3>✕ Erros comuns</h3>
+            <ul>
+              <li><span class="marker marker--warn">!</span> Achar que suplemento é obrigatório — ele é complemento, não base.</li>
+              <li><span class="marker marker--warn">!</span> Bulking sujo: comer de tudo achando que "é só fase de ganho".</li>
+              <li><span class="marker marker--warn">!</span> Impaciência: músculo leva meses e anos, não semanas.</li>
+              <li><span class="marker marker--warn">!</span> Ignorar o total calórico do dia e focar só no pós-treino.</li>
+              <li><span class="marker marker--warn">!</span> Dormir pouco e treinar demais, sem dar tempo de recuperar.</li>
+            </ul>
+          </div>
+
+          <div class="personal-note reveal">
+            <span>Resumo</span>
+            O segredo é o mesmo do emagrecimento — plano individualizado e consistente. Muda só a direção do ajuste calórico.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ MITOS & VERDADES ============================ -->
+    <section class="section section--surface">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Mitos &amp; Verdades</span>
+          <h2 class="section-title">Separando a ciência do "achismo"</h2>
+          <p class="section-lead">
+            Frases que você já ouviu mil vezes — e o que a evidência realmente diz sobre cada uma. Toque para abrir.
+          </p>
+        </div>
+
+        <div class="accordion" id="accordion">
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="tag tag--mito">Mito</span>
+              <span class="q">Carboidrato à noite engorda</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-panel-inner">
+                O que engorda é o excedente de calorias no dia inteiro, não o horário do prato. Se o total
+                bate com o seu objetivo, comer arroz no jantar não é o vilão. Para muita gente, o carboidrato
+                à noite até ajuda no sono e na adesão à rotina.
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="tag tag--mito">Mito</span>
+              <span class="q">Comer de 3 em 3 horas acelera o metabolismo</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-panel-inner">
+                O gasto do metabolismo depende muito mais do total que você come e da sua massa muscular do
+                que da frequência das refeições. Comer mais vezes pode ajudar quem sente muita fome — mas
+                não "acelera" nada por si só. Frequência é preferência, não regra.
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="tag tag--depende">Depende</span>
+              <span class="q">Jejum intermitente emagrece</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-panel-inner">
+                Ele funciona quando ajuda você a comer menos ao longo do dia. Não tem mágica: se você
+                compensa comendo tudo na janela liberada, não emagrece. É uma ferramenta de organização —
+                boa para algumas pessoas e ruim para outras. O que decide é o resultado no total do dia.
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="tag tag--mito">Mito</span>
+              <span class="q">Sem suplemento não dá para ganhar massa</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-panel-inner">
+                Suplemento é complemento. Whey, creatina e afins ajudam na praticidade, mas quem constrói
+                músculo é o treino de força, a comida de verdade e o sono. Dá para evoluir muito apenas com
+                comida bem organizada — o pote de pó não faz milagre sozinho.
+              </div>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="tag tag--depende">Depende</span>
+              <span class="q">Ovo aumenta o colesterol</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="acc-panel">
+              <div class="acc-panel-inner">
+                Para a maioria das pessoas saudáveis, o consumo moderado de ovos não é problema e ainda
+                entrega proteína de altíssima qualidade. Em alguns casos específicos vale acompanhamento
+                mais de perto — por isso a resposta é sempre individual, avaliada caso a caso.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTATO ============================ -->
+    <section class="section" id="contato">
+      <div class="wrap">
+        <div class="contact-box reveal">
+          <div class="inner">
+            <span class="eyebrow">Contato</span>
+            <h2>Vamos conversar?</h2>
+            <p class="who">
+              <strong>Luiz Guilherme Almeida</strong><br />
+              Estudante de Nutrição · UNIP · São Paulo
+            </p>
+
+            <div class="contact-cards">
+              <a class="ccard" target="_blank" rel="noopener"
+                 href="https://wa.me/5511950692672?text=Ol%C3%A1%2C%20Luiz!%20Cheguei%20pela%20sua%20p%C3%A1gina%20e%20quero%20conversar%20sobre%20nutri%C3%A7%C3%A3o.">
+                <span class="cic">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l5-1.5A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm5.5-6.8c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
+                </span>
+                <span>
+                  <span class="ct">WhatsApp</span>
+                  <span class="cv">(11) 95069-2672</span>
+                </span>
+              </a>
+
+              <a class="ccard" target="_blank" rel="noopener" href="https://instagram.com/luiz.guift">
+                <span class="cic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+                </span>
+                <span>
+                  <span class="ct">Instagram</span>
+                  <span class="cv">@luiz.guift</span>
+                </span>
+              </a>
+
+              <a class="ccard" href="mailto:luizguilhermefurtado5@gmail.com">
+                <span class="cic">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+                </span>
+                <span>
+                  <span class="ct">E-mail</span>
+                  <span class="cv">luizguilhermefurtado5@gmail.com</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="legal reveal">
+        <span class="li">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 8v4M12 15h.01"/></svg>
+        </span>
+        <p>
+          <strong>Aviso importante.</strong> Todo o conteúdo desta página é exclusivamente educativo e
+          informativo. Ele não substitui o acompanhamento individualizado com nutricionista ou médico, nem
+          serve como prescrição, diagnóstico ou tratamento. <strong>Luiz Guilherme Almeida é estudante do
+          último ano de Nutrição na UNIP e ainda não possui registro no CRN</strong> — portanto, esta página
+          não constitui oferta de serviços de nutrição. Antes de qualquer mudança na alimentação, procure um
+          profissional habilitado.
+        </p>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="brand">Luiz Guilherme <span class="dot" style="color:var(--green)">·</span> Nutrição</span>
+        <span>© 2026 Luiz Guilherme Almeida</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ============================================================
+    // Estado apenas em memória (sem localStorage/sessionStorage)
+    // ============================================================
+    (function () {
+      "use strict";
+
+      // ---------- Header: sombra ao rolar ----------
+      var header = document.getElementById("header");
+      function onScroll() {
+        if (window.scrollY > 8) header.classList.add("scrolled");
+        else header.classList.remove("scrolled");
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // ---------- Menu mobile (hambúrguer) ----------
+      var hamburger = document.getElementById("hamburger");
+      var mobileMenu = document.getElementById("mobileMenu");
+      var menuOpen = false;
+
+      function setMenu(open) {
+        menuOpen = open;
+        hamburger.classList.toggle("open", open);
+        mobileMenu.classList.toggle("open", open);
+        hamburger.setAttribute("aria-expanded", open ? "true" : "false");
+        hamburger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      }
+
+      hamburger.addEventListener("click", function () { setMenu(!menuOpen); });
+
+      // Fecha o menu ao clicar em qualquer link interno
+      mobileMenu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () { setMenu(false); });
+      });
+
+      // Fecha o menu se a tela for redimensionada para desktop
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 900 && menuOpen) setMenu(false);
+      });
+
+      // ---------- Acordeão (abre um por vez) ----------
+      var accordion = document.getElementById("accordion");
+      var items = Array.prototype.slice.call(accordion.querySelectorAll(".acc-item"));
+
+      items.forEach(function (item) {
+        var trigger = item.querySelector(".acc-trigger");
+        var panel = item.querySelector(".acc-panel");
+
+        trigger.addEventListener("click", function () {
+          var isActive = item.classList.contains("active");
+
+          // Fecha todos
+          items.forEach(function (other) {
+            other.classList.remove("active");
+            other.querySelector(".acc-panel").style.maxHeight = null;
+            other.querySelector(".acc-trigger").setAttribute("aria-expanded", "false");
+          });
+
+          // Abre o clicado (se estava fechado)
+          if (!isActive) {
+            item.classList.add("active");
+            panel.style.maxHeight = panel.scrollHeight + "px";
+            trigger.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      // Reajusta altura do painel aberto ao redimensionar
+      window.addEventListener("resize", function () {
+        var active = accordion.querySelector(".acc-item.active .acc-panel");
+        if (active) active.style.maxHeight = active.scrollHeight + "px";
+      });
+
+      // ---------- Animações de entrada (fade + translateY) ----------
+      var reveals = document.querySelectorAll(".reveal");
+
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
+
+        // Stagger suave entre elementos irmãos próximos
+        reveals.forEach(function (el, i) {
+          el.style.transitionDelay = (Math.min(i % 6, 5) * 0.06) + "s";
+          observer.observe(el);
+        });
+      } else {
+        // Fallback: mostra tudo
+        reveals.forEach(function (el) { el.classList.add("visible"); });
+      }
+    })();
+  </script>
+</body>
+</html>
